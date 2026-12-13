@@ -394,16 +394,18 @@ syncInlineMirrorZoom();
 </script>
 
 <style id="real-mobile-layout">
-@media (max-width: 600px), (pointer: coarse) and (max-width: 1000px) {
-html{height:100%;overflow:hidden;}
-body{width:100%!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
-header{padding:8px 12px!important;min-height:48px!important;flex:0 0 auto!important;}
-.phone-nav{padding:4px 5px 6px!important;flex:0 0 auto!important;}
-body:is([data-tab="0"],[data-tab="1"]) main{display:block!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;}
-body:is([data-tab="0"],[data-tab="1"]) main>section{display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important;gap:10px!important;}
-body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child,body:is([data-tab="0"],[data-tab="1"]) main>section>article:nth-child(2){height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;position:relative!important;top:auto!important;}
-body:is([data-tab="0"],[data-tab="1"]) main>section>article:nth-child(2)>b{position:static!important;box-shadow:none!important;}
-body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child>#mirror{height:clamp(140px,30dvh,300px)!important;}
-body:is([data-tab="0"],[data-tab="1"]) #mirror>p{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+@media (max-width:600px), (pointer:coarse) and (max-width:1000px){
+html{height:100%;overflow:hidden}
+body{width:100%!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+header{padding:8px 12px!important;min-height:0!important;flex:0 0 auto!important;margin:0!important}
+.phone-nav{padding:4px 5px max(6px,env(safe-area-inset-bottom))!important;flex:0 0 auto!important}
+body:is([data-tab="0"],[data-tab="1"]) main{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box}
+body:is([data-tab="0"],[data-tab="1"]) main>section{display:flex!important;flex-direction:column!important;flex:1 1 0!important;height:0!important;min-height:0!important;overflow:hidden!important;gap:8px!important;align-items:stretch!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article{width:100%!important;box-sizing:border-box!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;position:relative!important;top:auto!important;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;overflow-anchor:none}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child{flex:0 0 54%!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:nth-child(2){flex:1 1 0!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:nth-child(2)>b{position:static!important;box-shadow:none!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child>#mirror{height:clamp(100px,23dvh,230px)!important;min-height:0!important}
+body:is([data-tab="0"],[data-tab="1"]) #mirror>p{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 }
 </style>
