@@ -409,3 +409,32 @@ body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child>#mirror{
 body:is([data-tab="0"],[data-tab="1"]) #mirror>p{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 }
 </style>
+
+<style id="orientation-scroll-fix">
+@media all{
+html{overflow:hidden!important}
+body:is([data-tab="0"],[data-tab="1"]){display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;padding:0!important;overflow:hidden!important}
+body:is([data-tab="0"],[data-tab="1"]) header{flex:0 0 auto!important;position:relative!important;min-height:0!important;padding:5px 10px!important;margin:0!important}
+body:is([data-tab="0"],[data-tab="1"]) .phone-nav{position:relative!important;inset:auto!important;flex:0 0 auto!important;margin:0!important;padding:3px 5px max(4px,env(safe-area-inset-bottom))!important}
+body:is([data-tab="0"],[data-tab="1"]) main{flex:1 1 0!important;min-height:0!important;height:0!important;overflow:hidden!important;padding:5px 7px!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;flex:1 1 0!important;height:0!important;min-height:0!important;gap:7px!important;overflow:hidden!important;align-items:stretch!important}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;min-width:0!important;overflow-y:scroll!important;overflow-x:hidden!important;touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:10px!important;scrollbar-width:thin}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:first-child>#mirror:not([data-inline-zoom="true"]){height:auto!important;min-height:150px!important;max-height:none!important;display:block!important;overflow:visible!important;touch-action:pan-y!important}
+body:is([data-tab="0"],[data-tab="1"]) #mirror:not([data-inline-zoom="true"]) canvas{width:100%!important;height:auto!important;max-height:none!important;touch-action:pan-y!important}
+body:is([data-tab="0"],[data-tab="1"]) #mirror>p{min-height:150px!important;height:auto!important;justify-content:center}
+body:is([data-tab="0"],[data-tab="1"]) main>section>article:nth-child(2)>b{position:static!important;box-shadow:none!important}
+}
+@media (orientation:landscape) and (pointer:coarse){
+body:is([data-tab="0"],[data-tab="1"]) main>section{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important}
+body:is([data-tab="0"],[data-tab="1"]) .phone-nav button{min-height:34px!important;padding:1px!important}
+body:is([data-tab="0"],[data-tab="1"]) .phone-nav button span{height:20px!important}
+body:is([data-tab="0"],[data-tab="1"]) .phone-nav button span svg{height:20px!important;width:20px!important}
+}
+</style>
+<style id="desktop-phone-preview">
+@media (hover:hover) and (pointer:fine){
+html{background:#f0ebf2;overflow:hidden!important;}
+html body,html body:is([data-tab="0"],[data-tab="1"]){width:min(442px,calc((100dvh - 24px)*442/940),calc(100vw - 16px))!important;max-width:100%!important;height:min(940px,calc(100dvh - 24px))!important;max-height:none!important;margin:12px auto!important;border:7px solid #51434e!important;border-radius:35px!important;box-shadow:0 12px 45px #513c5930!important;overflow:hidden!important;}
+body:is([data-tab="0"],[data-tab="1"]) main>section{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;}
+}
+</style>
